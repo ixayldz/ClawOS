@@ -1,0 +1,2 @@
+{"type":"entry","payload":{"id":"mem_30547594c74b619c788eada2","userId":"user-test","sessionId":"75da4ddc-c8a2-4004-b839-9bf823fa0881","channel":"slack","role":"user","content":"first slack message","createdAtMs":1771549142434},"createdAtMs":1771549142434}
+{"type":"entry","payload":{"id":"mem_07e17883ce96619c788eae6c","userId":"user-test","sessionId":"75da4ddc-c8a2-4004-b839-9bf823fa0881","channel":"slack","role":"assistant","content":"Execution started for tool 'notes.echo'","createdAtMs":1771549142636},"createdAtMs":1771549142636}

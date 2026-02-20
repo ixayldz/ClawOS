@@ -1,0 +1,285 @@
+{
+  "config": {
+    "configFile": "C:\\Users\\ixayl\\Desktop\\site\\packages\\core\\gateway\\playwright.config.ts",
+    "rootDir": "C:/Users/ixayl/Desktop/site/packages/core/gateway/test/playwright",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ixayl/Desktop/site/packages/core/gateway/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "",
+        "name": "",
+        "testDir": "C:/Users/ixayl/Desktop/site/packages/core/gateway/test/playwright",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/playwright-results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "runAgents": "none",
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.58.2",
+    "workers": 2,
+    "webServer": {
+      "command": "pnpm start",
+      "url": "http://127.0.0.1:19879/api/v1/health",
+      "reuseExistingServer": true,
+      "stdout": "pipe",
+      "stderr": "pipe",
+      "timeout": 120000,
+      "env": {
+        "APPDATA": "C:\\Users\\ixayl\\AppData\\Roaming",
+        "COLORTERM": "truecolor",
+        "COMSPEC": "C:\\Windows\\system32\\cmd.exe",
+        "DISPLAY": "needs-to-be-defined",
+        "HOME": "C:\\Users\\ixayl",
+        "HOMEDRIVE": "C:",
+        "HOMEPATH": "\\Users\\ixayl",
+        "INIT_CWD": "C:\\Users\\ixayl\\Desktop\\site\\packages\\core\\gateway",
+        "LANG": "en_US.UTF-8",
+        "NODE": "C:\\Program Files\\nodejs\\node.exe",
+        "NODE_PATH": "C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.pnpm\\@playwright+test@1.58.2\\node_modules\\@playwright\\test\\node_modules;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.pnpm\\@playwright+test@1.58.2\\node_modules\\@playwright\\node_modules;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.pnpm\\@playwright+test@1.58.2\\node_modules;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.pnpm\\node_modules",
+        "npm_command": "run-script",
+        "npm_config_frozen_lockfile": "",
+        "npm_config_node_gyp": "C:\\Users\\ixayl\\AppData\\Roaming\\npm\\node_modules\\pnpm\\dist\\node_modules\\node-gyp\\bin\\node-gyp.js",
+        "npm_config_registry": "https://registry.npmjs.org/",
+        "npm_config_user_agent": "pnpm/10.14.0 npm/? node/v24.13.0 win32 x64",
+        "npm_config_verify_deps_before_run": "false",
+        "npm_config__jsr_registry": "https://npm.jsr.io/",
+        "npm_execpath": "C:\\Users\\ixayl\\AppData\\Roaming\\npm\\node_modules\\pnpm\\bin\\pnpm.cjs",
+        "npm_lifecycle_event": "test:e2e:playwright",
+        "npm_lifecycle_script": "playwright test",
+        "npm_node_execpath": "C:\\Program Files\\nodejs\\node.exe",
+        "npm_package_json": "C:\\Users\\ixayl\\Desktop\\site\\packages\\core\\gateway\\package.json",
+        "npm_package_name": "@clawos/gateway",
+        "npm_package_version": "0.1.0",
+        "PATH": "C:\\Users\\ixayl\\Desktop\\site\\packages\\core\\gateway\\node_modules\\.bin;C:\\Users\\ixayl\\AppData\\Roaming\\npm\\node_modules\\pnpm\\dist\\node-gyp-bin;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.bin;C:\\Users\\ixayl\\Desktop\\site\\packages\\core\\gateway\\node_modules\\.bin;C:\\Users\\ixayl\\AppData\\Roaming\\npm\\node_modules\\pnpm\\dist\\node-gyp-bin;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.bin;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.bin;C:\\Users\\ixayl\\AppData\\Roaming\\npm\\node_modules\\pnpm\\dist\\node-gyp-bin;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.bin;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.bin;C:\\Users\\ixayl\\AppData\\Roaming\\npm\\node_modules\\pnpm\\dist\\node-gyp-bin;C:\\Users\\ixayl\\Desktop\\site\\node_modules\\.bin;C:\\Users\\ixayl\\.codex\\tmp\\arg0\\codex-arg0q0NjbH;C:\\Users\\ixayl\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\path;C:\\Users\\ixayl\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\local\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Program Files\\Git\\mingw64\\bin;C:\\Program Files\\Git\\usr\\bin;C:\\Users\\ixayl\\bin;C:\\Users\\ixayl\\AppData\\Roaming\\Code - Insiders\\User\\globalStorage\\github.copilot-chat\\debugCommand;C:\\Users\\ixayl\\AppData\\Roaming\\Code - Insiders\\User\\globalStorage\\github.copilot-chat\\copilotCli;C:\\Users\\ixayl\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Windows\\system32;C:\\Windows;C:\\Windows\\System32\\Wbem;C:\\Windows\\System32\\WindowsPowerShell\\v1.0;C:\\Windows\\System32\\OpenSSH;C:\\Program Files (x86)\\NVIDIA Corporation\\PhysX\\Common;C:\\Program Files\\NVIDIA Corporation\\NVIDIA app\\NvDLISR;C:\\Program Files\\dotnet;C:\\Users\\ixayl\\AppData\\Local\\Programs\\Python\\Python313\\Scripts;C:\\Users\\ixayl\\AppData\\Local\\Programs\\Python\\Python313;C:\\Users\\ixayl\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\ixayl\\AppData\\Roaming\\npm;C:\\Users\\ixayl\\AppData\\Local\\Programs\\cursor\\resources\\app\\bin;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs;C:\\Program Files\\Docker\\Docker\\resources\\bin;C:\\Users\\ixayl\\AppData\\Local\\Programs\\Python\\Python312\\Scripts;C:\\Users\\ixayl\\AppData\\Local\\Programs\\Python\\Python312;C:\\Users\\ixayl\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\ixayl\\AppData\\Local\\Programs\\Ollama;C:\\Users\\ixayl\\.lmstudio\\bin;C:\\users\\ixayl\\appdata\\roaming\\python\\python313\\scripts;C:\\users\\ixayl\\.local\\bin;C:\\Users\\ixayl\\AppData\\Local\\Programs\\Antigravity\\bin;C:\\Users\\ixayl\\AppData\\Local\\Programs\\Microsoft VS Code Insiders\\bin;C:\\Users\\ixayl\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Anthropic.ClaudeCode_Microsoft.Winget.Source_8wekyb3d8bbwe;C:\\Users\\ixayl\\AppData\\Roaming\\npm;C:\\Program Files\\Git\\usr\\bin\\vendor_perl;C:\\Program Files\\Git\\usr\\bin\\core_perl",
+        "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.WS;.MSC",
+        "pnpm_config_verify_deps_before_run": "false",
+        "PNPM_SCRIPT_SRC_DIR": "C:\\Users\\ixayl\\Desktop\\site\\packages\\core\\gateway",
+        "ProgramData": "C:\\ProgramData",
+        "PROGRAMFILES": "C:\\Program Files",
+        "ProgramFiles(x86)": "C:\\Program Files (x86)",
+        "PROMPT": "$P$G",
+        "PWD": "C:/Users/ixayl/Desktop/site",
+        "SHELL": "C:\\Program Files\\Git\\usr\\bin\\bash.exe",
+        "SYSTEMDRIVE": "C:",
+        "SYSTEMROOT": "C:\\Windows",
+        "TEMP": "C:\\Users\\ixayl\\AppData\\Local\\Temp",
+        "TERM": "xterm-256color",
+        "TERM_PROGRAM": "vscode",
+        "TMP": "C:\\Users\\ixayl\\AppData\\Local\\Temp",
+        "TURBO_HASH": "1e17da867dbfd2b1",
+        "USERPROFILE": "C:\\Users\\ixayl",
+        "VSCODE_GIT_ASKPASS_EXTRA_ARGS": "",
+        "VSCODE_GIT_ASKPASS_MAIN": "c:\\Users\\ixayl\\AppData\\Roaming\\Code - Insiders\\User\\globalStorage\\vscode.git\\askpass\\2d235aa02bf2d421\\askpass-main.js",
+        "VSCODE_GIT_ASKPASS_NODE": "C:\\Users\\ixayl\\AppData\\Local\\Programs\\Microsoft VS Code Insiders\\Code - Insiders.exe",
+        "VSCODE_GIT_IPC_HANDLE": "\\\\.\\pipe\\vscode-git-34280636b9-sock",
+        "VSCODE_PYTHON_AUTOACTIVATE_GUARD": "1",
+        "WINDIR": "C:\\Windows",
+        "NODE_ENV": "test",
+        "PORT": "19879",
+        "LOG_LEVEL": "silent",
+        "PUBLIC_URL": "http://127.0.0.1:19879",
+        "JWT_SECRET": "playwright-jwt-secret",
+        "CSRF_SECRET": "playwright-csrf-secret",
+        "RATE_LIMIT_PER_MINUTE": "1000",
+        "VAULT_MASTER_KEY": "playwright-vault-master-key",
+        "VAULT_DATA_FILE": "./data/playwright.vault.enc.json",
+        "SQLITE_FILE": "./data/playwright.db",
+        "APPROVAL_TTL_MINUTES": "1"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "critical-flows.e2e.spec.ts",
+      "file": "critical-flows.e2e.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "T1 message -> action -> receipt is stored in audit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 156,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-02-20T15:45:27.759Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "253e9212c333b9859347-62cbd1c898873c8a24f4",
+          "file": "critical-flows.e2e.spec.ts",
+          "line": 71,
+          "column": 1
+        },
+        {
+          "title": "T2 critical action -> approval -> approve",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 44,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-02-20T15:45:27.951Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "253e9212c333b9859347-642611a8d86eae6aa595",
+          "file": "critical-flows.e2e.spec.ts",
+          "line": 82,
+          "column": 1
+        },
+        {
+          "title": "T3 critical action -> approval -> reject",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 45000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 41,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-02-20T15:45:28.013Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "253e9212c333b9859347-55a4bb0d0c71431da9a4",
+          "file": "critical-flows.e2e.spec.ts",
+          "line": 105,
+          "column": 1
+        },
+        {
+          "title": "T4 approval timeout -> auto expires",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 95000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "",
+              "projectName": "",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 63277,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-02-20T15:45:28.069Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "253e9212c333b9859347-8b4360961839c32df439",
+          "file": "critical-flows.e2e.spec.ts",
+          "line": 131,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-02-20T15:45:22.191Z",
+    "duration": 69355.61799999999,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

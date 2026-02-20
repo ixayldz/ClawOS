@@ -1,0 +1,49 @@
+services:
+  gateway:
+    image: ${GATEWAY_IMAGE:-registry.local/clawos/gateway:latest}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      PORT: ${GATEWAY_PORT:-18789}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PUBLIC_URL: ${PUBLIC_URL:-https://gateway.local}
+      JWT_SECRET: ${JWT_SECRET}
+      CSRF_SECRET: ${CSRF_SECRET}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-https://admin.local}
+      DB_DIALECT: ${DB_DIALECT:-postgresql}
+      DATABASE_URL: ${DATABASE_URL}
+      VAULT_STORE_MODE: ${VAULT_STORE_MODE:-hashicorp}
+      VAULT_HASHICORP_ADDR: ${VAULT_HASHICORP_ADDR}
+      VAULT_HASHICORP_TOKEN: ${VAULT_HASHICORP_TOKEN}
+      VAULT_HASHICORP_MOUNT_PATH: ${VAULT_HASHICORP_MOUNT_PATH:-secret}
+      VAULT_HASHICORP_SECRET_PATH: ${VAULT_HASHICORP_SECRET_PATH:-clawos/snapshot}
+      SANDBOX_ISOLATION_MODE: ${SANDBOX_ISOLATION_MODE:-container}
+      SANDBOX_CONTAINER_RUNTIME: ${SANDBOX_CONTAINER_RUNTIME:-runsc}
+      SANDBOX_CONTAINER_IMAGE: ${SANDBOX_CONTAINER_IMAGE:-node:20-alpine}
+      SANDBOX_CONTAINER_FALLBACK_TO_PROCESS: ${SANDBOX_CONTAINER_FALLBACK_TO_PROCESS:-false}
+      ENFORCE_NON_ROOT: "true"
+    ports:
+      - "${GATEWAY_PORT:-18789}:18789"
+    user: "1000:1000"
+    volumes:
+      - clawos-data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+
+  web:
+    image: ${WEB_IMAGE:-registry.local/clawos/web:latest}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      GATEWAY_URL: ${INTERNAL_GATEWAY_URL:-http://gateway:18789}
+      ADMIN_LOOPBACK_ONLY: ${ADMIN_LOOPBACK_ONLY:-false}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - gateway
+
+volumes:
+  clawos-data:

@@ -1,0 +1,2 @@
+{"type":"entry","payload":{"id":"mem_805930eb675a519c788eadf1","userId":"user-test","sessionId":"b47f9711-b7d2-4d7c-bf71-819092457331","channel":"webchat","role":"user","content":"Summarize this note","createdAtMs":1771549142513},"createdAtMs":1771549142513}
+{"type":"entry","payload":{"id":"mem_338d97767354c19c788eae9d","userId":"user-test","sessionId":"b47f9711-b7d2-4d7c-bf71-819092457331","channel":"webchat","role":"assistant","content":"Execution started for tool 'notes.echo'","createdAtMs":1771549142685},"createdAtMs":1771549142685}

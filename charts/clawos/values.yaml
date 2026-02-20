@@ -1,0 +1,122 @@
+image:
+  gateway:
+    repository: clawos/gateway
+    tag: latest
+    pullPolicy: IfNotPresent
+  web:
+    repository: clawos/web
+    tag: latest
+    pullPolicy: IfNotPresent
+
+replicaCount:
+  gateway: 3
+  web: 2
+
+service:
+  gateway:
+    type: ClusterIP
+    port: 18789
+  web:
+    type: ClusterIP
+    port: 3000
+
+resources:
+  gateway:
+    requests:
+      cpu: "500m"
+      memory: "512Mi"
+    limits:
+      cpu: "2000m"
+      memory: "2Gi"
+  web:
+    requests:
+      cpu: "250m"
+      memory: "256Mi"
+    limits:
+      cpu: "1000m"
+      memory: "1Gi"
+
+database:
+  type: postgresql
+  host: postgres-ha.clawos.svc
+  url: ""
+
+vault:
+  type: hashicorp
+  address: https://vault.internal:8200
+  token: ""
+  mountPath: secret
+  secretPath: clawos/snapshot
+
+eventBus:
+  type: nats
+  url: nats://nats.clawos.svc:4222
+
+monitoring:
+  prometheus: true
+  grafana: true
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    web: clawos.local
+    gateway: api.clawos.local
+  tls: []
+
+autoscaling:
+  gateway:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+  web:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+    targetCPUUtilizationPercentage: 70
+
+gateway:
+  env:
+    LOG_LEVEL: info
+    NODE_ENV: production
+    ALLOWED_ORIGINS: http://localhost:3000
+    WS_ALLOWED_ORIGINS: http://localhost:3000
+    DB_DIALECT: postgresql
+    SANDBOX_ISOLATION_MODE: container
+    SANDBOX_CONTAINER_RUNTIME: runsc
+    SANDBOX_CONTAINER_NETWORK: none
+    SANDBOX_WASM_FALLBACK_TO_PROCESS: "true"
+    SANDBOX_WASM_MAX_MODULE_BYTES: "2097152"
+    WORKER_POOL_INITIAL_WORKERS: "2"
+    WORKER_POOL_MIN_WORKERS: "1"
+    WORKER_POOL_MAX_WORKERS: "8"
+    WORKER_POOL_MAX_QUEUE_SIZE: "256"
+    WORKER_POOL_AUTOSCALING_ENABLED: "true"
+    WORKER_POOL_SCALE_UP_QUEUE_DEPTH: "4"
+    WORKER_POOL_SCALE_DOWN_QUEUE_DEPTH: "1"
+    WORKER_POOL_SCALE_STEP: "1"
+    WORKER_POOL_SCALE_COOLDOWN_MS: "500"
+  secrets:
+    jwtSecret: change-me
+    csrfSecret: change-me
+    vaultMasterKey: change-me
+
+web:
+  env:
+    NODE_ENV: production
+    PORT: "3000"
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop:
+      - ALL

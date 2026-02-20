@@ -1,0 +1,49 @@
+{
+  "generatedAt": "2026-02-20T15:46:32.039Z",
+  "total": 4,
+  "passed": 4,
+  "failed": 0,
+  "passRate": 1,
+  "checks": [
+    {
+      "id": "unit",
+      "name": "Unit tests",
+      "command": "pnpm test:unit",
+      "status": "passed",
+      "startedAt": "2026-02-20T15:43:55.305Z",
+      "finishedAt": "2026-02-20T15:44:19.774Z",
+      "durationMs": 24469,
+      "exitCode": 0
+    },
+    {
+      "id": "integration",
+      "name": "Integration tests",
+      "command": "pnpm test:integration",
+      "status": "passed",
+      "startedAt": "2026-02-20T15:44:19.775Z",
+      "finishedAt": "2026-02-20T15:44:40.056Z",
+      "durationMs": 20281,
+      "exitCode": 0
+    },
+    {
+      "id": "security",
+      "name": "Security tests",
+      "command": "pnpm test:security",
+      "status": "passed",
+      "startedAt": "2026-02-20T15:44:40.056Z",
+      "finishedAt": "2026-02-20T15:44:59.720Z",
+      "durationMs": 19664,
+      "exitCode": 0
+    },
+    {
+      "id": "e2e",
+      "name": "E2E tests",
+      "command": "pnpm test:e2e",
+      "status": "passed",
+      "startedAt": "2026-02-20T15:44:59.720Z",
+      "finishedAt": "2026-02-20T15:46:32.039Z",
+      "durationMs": 92319,
+      "exitCode": 0
+    }
+  ]
+}

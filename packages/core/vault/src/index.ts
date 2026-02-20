@@ -1,0 +1,15 @@
+export { decryptUtf8, encryptUtf8 } from "./crypto/aes-gcm.js";
+export { FileEncryptedVaultStore } from "./encrypted-store.js";
+export { HashicorpVaultStore, HashicorpVaultStoreError } from "./hashicorp-store.js";
+export { type KeychainBackend, KeychainBackendError } from "./keychain/backend.js";
+export { type CommandResult, type CommandRunner, defaultCommandRunner } from "./keychain/command-runner.js";
+export { LinuxSecretServiceBackend } from "./keychain/linux-secret-service.js";
+export { MacOsKeychainBackend } from "./keychain/macos-keychain.js";
+export { WindowsDpapiBackend } from "./keychain/windows-dpapi.js";
+export { createSecretRef } from "./reference.js";
+export { redactSensitiveText, redactSensitiveValue } from "./redaction.js";
+export { createVaultStore, VaultStoreFactoryError } from "./store-factory.js";
+export type { CreateVaultStoreOptions, VaultStoreMode } from "./store-factory.js";
+export { SystemKeychainVaultStore } from "./system-keychain-store.js";
+export type { SecretRecord, SecretRef, VaultSnapshot, VaultStore } from "./types.js";
+export { VaultService } from "./vault.js";

@@ -1,0 +1,20 @@
+{
+  "generatedAt": "2026-02-20T12:35:05.786Z",
+  "sourceDir": "configs/onprem",
+  "outputDir": "reports/onprem-kit",
+  "fileCount": 3,
+  "checksums": [
+    {
+      "path": ".env.airgap.example",
+      "sha256": "c8a2dc1d0066a3c5f14f49572097da7005de68f62ec9f7a47924533f37c0068f"
+    },
+    {
+      "path": "docker-compose.airgap.yml",
+      "sha256": "afaa5e0d55e45cdcd465bfc4768809ed01872cd8c3f0cdf1e1ade70be6fc3d76"
+    },
+    {
+      "path": "README.md",
+      "sha256": "33e3799225905978d45cb1afada98a0762f4b68b152b4ddebc04fbc5c3b6200d"
+    }
+  ]
+}

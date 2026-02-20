@@ -1,0 +1,2 @@
+{"type":"entry","payload":{"id":"mem_9e6f00f5db36c819c7828633f","userId":"user-test","sessionId":"1c11c4b8-8e66-487b-a098-96b20ec4b2f8","channel":"webchat","role":"user","content":"Please fetch docs","createdAtMs":1771542438719},"createdAtMs":1771542438719}
+{"type":"entry","payload":{"id":"mem_5e4440fde504f19c78286340","userId":"user-test","sessionId":"1c11c4b8-8e66-487b-a098-96b20ec4b2f8","channel":"webchat","role":"system","content":"Execution denied: Viewer role cannot execute tools","createdAtMs":1771542438720},"createdAtMs":1771542438720}

@@ -1,0 +1,52 @@
+{
+  "name": "clawos",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ClawOS monorepo bootstrap",
+  "packageManager": "pnpm@10.14.0",
+  "engines": {
+    "node": ">=20 <25"
+  },
+  "scripts": {
+    "dev": "turbo run dev --parallel",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "test:unit": "turbo run test:unit",
+    "test:integration": "turbo run test:integration",
+    "test:e2e": "turbo run test:e2e",
+    "test:security": "turbo run test:security",
+    "helm:validate": "node scripts/helm-chart-report.mjs",
+    "load:k6": "node scripts/k6-load-report.mjs",
+    "security:pentest": "node scripts/pentest-report.mjs",
+    "security:audit": "node scripts/security-audit-report.mjs",
+    "onprem:bundle": "node scripts/onprem-bundle.mjs",
+    "acceptance:mvp": "node scripts/mvp-acceptance.mjs",
+    "typecheck": "turbo run typecheck",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "latest",
+    "@eslint/js": "latest",
+    "@types/node": "latest",
+    "eslint": "latest",
+    "globals": "latest",
+    "prettier": "latest",
+    "turbo": "latest",
+    "typescript": "latest",
+    "typescript-eslint": "latest",
+    "vitest": "latest"
+  },
+  "pnpm": {
+    "overrides": {
+      "@typescript-eslint/typescript-estree>minimatch": "10.2.1",
+      "esbuild": ">=0.25.0",
+      "undici": ">=6.23.0",
+      "ajv": ">=8.18.0"
+    }
+  }
+}

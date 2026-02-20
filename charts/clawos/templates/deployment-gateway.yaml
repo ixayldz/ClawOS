@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "clawos.fullname" . }}-gateway
+  labels:
+    {{- include "clawos.labels" . | nindent 4 }}
+    app.kubernetes.io/component: gateway
+spec:
+  replicas: {{ .Values.replicaCount.gateway }}
+  selector:
+    matchLabels:
+      {{- include "clawos.selectorLabels" . | nindent 6 }}
+      app.kubernetes.io/component: gateway
+  template:
+    metadata:
+      labels:
+        {{- include "clawos.selectorLabels" . | nindent 8 }}
+        app.kubernetes.io/component: gateway
+    spec:
+      securityContext:
+        {{- toYaml .Values.podSecurityContext | nindent 8 }}
+      containers:
+        - name: gateway
+          image: "{{ .Values.image.gateway.repository }}:{{ .Values.image.gateway.tag }}"
+          imagePullPolicy: {{ .Values.image.gateway.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
+          ports:
+            - name: http
+              containerPort: 18789
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 6
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 6
+          env:
+            - name: PORT
+              value: "18789"
+            - name: DATABASE_URL
+              value: {{ if .Values.database.url }}{{ .Values.database.url | quote }}{{ else }}{{ printf "postgres://postgres@%s:5432/clawos" .Values.database.host | quote }}{{ end }}
+            - name: PUBLIC_URL
+              value: {{ printf "http://%s-gateway:%d" (include "clawos.fullname" .) (int .Values.service.gateway.port) | quote }}
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "clawos.fullname" . }}-gateway-secrets
+                  key: JWT_SECRET
+            - name: CSRF_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "clawos.fullname" . }}-gateway-secrets
+                  key: CSRF_SECRET
+            - name: VAULT_MASTER_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "clawos.fullname" . }}-gateway-secrets
+                  key: VAULT_MASTER_KEY
+            - name: VAULT_HASHICORP_ADDR
+              value: {{ .Values.vault.address | quote }}
+            - name: VAULT_HASHICORP_MOUNT_PATH
+              value: {{ .Values.vault.mountPath | quote }}
+            - name: VAULT_HASHICORP_SECRET_PATH
+              value: {{ .Values.vault.secretPath | quote }}
+            {{- if and (eq .Values.vault.type "hashicorp") .Values.vault.token }}
+            - name: VAULT_HASHICORP_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "clawos.fullname" . }}-gateway-secrets
+                  key: VAULT_HASHICORP_TOKEN
+            {{- end }}
+            {{- range $key, $value := .Values.gateway.env }}
+            - name: {{ $key }}
+              value: {{ $value | quote }}
+            {{- end }}
+          resources:
+            {{- toYaml .Values.resources.gateway | nindent 12 }}

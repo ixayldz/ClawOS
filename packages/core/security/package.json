@@ -1,0 +1,31 @@
+{
+  "name": "@clawos/security",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "lint": "eslint \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "pnpm test:unit && pnpm test:integration && pnpm test:e2e && pnpm test:security",
+    "test:unit": "vitest run --passWithNoTests test/unit",
+    "test:integration": "vitest run --passWithNoTests test/integration",
+    "test:e2e": "vitest run --passWithNoTests test/e2e",
+    "test:security": "vitest run --passWithNoTests test/security",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@clawos/shared-types": "workspace:*"
+  },
+  "devDependencies": {
+    "tsx": "latest"
+  }
+}

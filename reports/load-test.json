@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-02-20T15:43:33.926Z",
+  "mode": "fallback_inject",
+  "pass": true,
+  "metrics": {
+    "requests": 300,
+    "success": 300,
+    "failed": 0,
+    "avgMs": 744.6066666666667,
+    "p95Ms": 1263,
+    "errorRate": 0
+  },
+  "warnings": [
+    "k6 binary not found. Fallback in-process load probe was used."
+  ],
+  "attempts": [
+    {
+      "command": "k6 version",
+      "exitCode": 1,
+      "durationMs": 21,
+      "stdout": "",
+      "stderr": "'k6' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+    },
+    {
+      "command": "pnpm --filter @clawos/gateway build",
+      "exitCode": 0,
+      "durationMs": 2748,
+      "stdout": "\n> @clawos/gateway@0.1.0 build C:\\Users\\ixayl\\Desktop\\site\\packages\\core\\gateway\n> tsc -p tsconfig.json\n\n",
+      "stderr": ""
+    }
+  ]
+}

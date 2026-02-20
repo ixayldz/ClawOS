@@ -1,0 +1,200 @@
+{
+  "generatedAt": "2026-02-20T15:43:06.422Z",
+  "mode": "full",
+  "coverage": "all_dependencies",
+  "counts": {
+    "info": 0,
+    "low": 0,
+    "moderate": 3,
+    "high": 0,
+    "critical": 0
+  },
+  "highOrCritical": [],
+  "warnings": [],
+  "attempts": [
+    {
+      "command": "pnpm audit --audit-level high --json",
+      "durationMs": 1741,
+      "exitCode": 1,
+      "timedOut": false,
+      "errorCode": null,
+      "parsed": {
+        "actions": [
+          {
+            "action": "review",
+            "module": "esbuild",
+            "resolves": [
+              {
+                "id": 1102341,
+                "path": "packages__core__gateway>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild",
+                "dev": false,
+                "optional": false,
+                "bundled": false
+              }
+            ]
+          },
+          {
+            "action": "review",
+            "module": "undici",
+            "resolves": [
+              {
+                "id": 1112496,
+                "path": "packages__channels__discord>discord.js>undici",
+                "dev": false,
+                "optional": false,
+                "bundled": false
+              }
+            ]
+          },
+          {
+            "action": "review",
+            "module": "ajv",
+            "resolves": [
+              {
+                "id": 1113214,
+                "path": ".>eslint>ajv",
+                "dev": false,
+                "optional": false,
+                "bundled": false
+              }
+            ]
+          }
+        ],
+        "advisories": {
+          "1102341": {
+            "findings": [
+              {
+                "version": "0.18.20",
+                "paths": [
+                  "packages__core__gateway>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild"
+                ]
+              }
+            ],
+            "found_by": null,
+            "deleted": null,
+            "references": "- https://github.com/evanw/esbuild/security/advisories/GHSA-67mh-4wv8-2f99\n- https://github.com/evanw/esbuild/commit/de85afd65edec9ebc44a11e245fd9e9a2e99760d\n- https://github.com/advisories/GHSA-67mh-4wv8-2f99",
+            "created": "2025-02-10T17:48:07.000Z",
+            "id": 1102341,
+            "npm_advisory_id": null,
+            "overview": "### Summary\n\nesbuild allows any websites to send any request to the development server and read the response due to default CORS settings.\n\n### Details\n\nesbuild sets `Access-Control-Allow-Origin: *` header to all requests, including the SSE connection, which allows any websites to send any request to the development server and read the response.\n\nhttps://github.com/evanw/esbuild/blob/df815ac27b84f8b34374c9182a93c94718f8a630/pkg/api/serve_other.go#L121\nhttps://github.com/evanw/esbuild/blob/df815ac27b84f8b34374c9182a93c94718f8a630/pkg/api/serve_other.go#L363\n\n**Attack scenario**:\n\n1. The attacker serves a malicious web page (`http://malicious.example.com`).\n1. The user accesses the malicious web page.\n1. The attacker sends a `fetch('http://127.0.0.1:8000/main.js')` request by JS in that malicious web page. This request is normally blocked by same-origin policy, but that's not the case for the reasons above.\n1. The attacker gets the content of `http://127.0.0.1:8000/main.js`.\n\nIn this scenario, I assumed that the attacker knows the URL of the bundle output file name. But the attacker can also get that information by\n\n- Fetching `/index.html`: normally you have a script tag here\n- Fetching `/assets`: it's common to have a `assets` directory when you have JS files and CSS files in a different directory and the directory listing feature tells the attacker the list of files\n- Connecting `/esbuild` SSE endpoint: the SSE endpoint sends the URL path of the changed files when the file is changed (`new EventSource('/esbuild').addEventListener('change', e => console.log(e.type, e.data))`)\n- Fetching URLs in the known file: once the attacker knows one file, the attacker can know the URLs imported from that file\n\nThe scenario above fetches the compiled content, but if the victim has the source map option enabled, the attacker can also get the non-compiled content by fetching the source map file.\n\n### PoC\n\n1. Download [reproduction.zip](https://github.com/user-attachments/files/18561484/reproduction.zip)\n2. Extract it and move to that directory\n1. Run `npm i`\n1. Run `npm run watch`\n1. Run `fetch('http://127.0.0.1:8000/app.js').then(r => r.text()).then(content => console.log(content))` in a different website's dev tools.\n\n![image](https://github.com/user-attachments/assets/08fc2e4d-e1ec-44ca-b0ea-78a73c3c40e9)\n\n### Impact\n\nUsers using the serve feature may get the source code stolen by malicious websites.",
+            "reported_by": null,
+            "title": "esbuild enables any website to send any requests to the development server and read the response",
+            "metadata": null,
+            "cves": [],
+            "access": "public",
+            "severity": "moderate",
+            "module_name": "esbuild",
+            "vulnerable_versions": "<=0.24.2",
+            "github_advisory_id": "GHSA-67mh-4wv8-2f99",
+            "recommendation": "Upgrade to version 0.25.0 or later",
+            "patched_versions": ">=0.25.0",
+            "updated": "2025-02-10T17:48:08.000Z",
+            "cvss": {
+              "score": 5.3,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N"
+            },
+            "cwe": [
+              "CWE-346"
+            ],
+            "url": "https://github.com/advisories/GHSA-67mh-4wv8-2f99"
+          },
+          "1112496": {
+            "findings": [
+              {
+                "version": "6.21.3",
+                "paths": [
+                  "packages__channels__discord>discord.js>undici"
+                ]
+              }
+            ],
+            "found_by": null,
+            "deleted": null,
+            "references": "- https://github.com/nodejs/undici/security/advisories/GHSA-g9mf-h72j-4rw9\n- https://github.com/nodejs/undici/commit/b04e3cbb569c1596f86c108e9b52c79d8475dcb3\n- https://nvd.nist.gov/vuln/detail/CVE-2026-22036\n- https://github.com/advisories/GHSA-g9mf-h72j-4rw9",
+            "created": "2026-01-14T21:06:08.000Z",
+            "id": 1112496,
+            "npm_advisory_id": null,
+            "overview": "### Impact\n\nThe `fetch()` API supports chained HTTP encoding algorithms for response content according to RFC 9110 (e.g., Content-Encoding: gzip, br). This is also supported by the undici decompress interceptor.\n\nHowever, the number of links in the decompression chain is unbounded and the default maxHeaderSize allows a malicious server to insert thousands compression steps leading to high CPU usage and excessive memory allocation.\n\n### Patches\n\nUpgrade to 7.18.2 or 6.23.0.\n\n### Workarounds\n\nIt is possible to apply an undici interceptor and filter long `Content-Encoding` sequences manually.\n\n### References\n\n* https://hackerone.com/reports/3456148\n* https://github.com/advisories/GHSA-gm62-xv2j-4w53\n* https://curl.se/docs/CVE-2022-32206.html",
+            "reported_by": null,
+            "title": "Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion",
+            "metadata": null,
+            "cves": [
+              "CVE-2026-22036"
+            ],
+            "access": "public",
+            "severity": "moderate",
+            "module_name": "undici",
+            "vulnerable_versions": "<6.23.0",
+            "github_advisory_id": "GHSA-g9mf-h72j-4rw9",
+            "recommendation": "Upgrade to version 6.23.0 or later",
+            "patched_versions": ">=6.23.0",
+            "updated": "2026-01-22T20:17:08.000Z",
+            "cvss": {
+              "score": 5.9,
+              "vectorString": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H"
+            },
+            "cwe": [
+              "CWE-770"
+            ],
+            "url": "https://github.com/advisories/GHSA-g9mf-h72j-4rw9"
+          },
+          "1113214": {
+            "findings": [
+              {
+                "version": "6.12.6",
+                "paths": [
+                  ".>eslint>ajv"
+                ]
+              }
+            ],
+            "found_by": null,
+            "deleted": null,
+            "references": "- https://nvd.nist.gov/vuln/detail/CVE-2025-69873\n- https://github.com/EthanKim88/ethan-cve-disclosures/blob/main/CVE-2025-69873-ajv-ReDoS.md\n- https://github.com/ajv-validator/ajv/pull/2586\n- https://github.com/ajv-validator/ajv/commit/720a23fa453ffae8340e92c9b0fe886c54cfe0d5\n- https://github.com/ajv-validator/ajv/releases/tag/v8.18.0\n- https://github.com/advisories/GHSA-2g4f-4pwh-qvx6",
+            "created": "2026-02-11T21:30:39.000Z",
+            "id": 1113214,
+            "npm_advisory_id": null,
+            "overview": "ajv (Another JSON Schema Validator) through version 8.17.1 is vulnerable to Regular Expression Denial of Service (ReDoS) when the `$data` option is enabled. The pattern keyword accepts runtime data via JSON Pointer syntax (`$data` reference), which is passed directly to the JavaScript `RegExp()` constructor without validation. An attacker can inject a malicious regex pattern (e.g., `\\\"^(a|a)*$\\\"`) combined with crafted input to cause catastrophic backtracking. A 31-character payload causes approximately 44 seconds of CPU blocking, with each additional character doubling execution time. This enables complete denial of service with a single HTTP request against any API using ajv with `$data`: true for dynamic schema validation.",
+            "reported_by": null,
+            "title": "ajv has ReDoS when using `$data` option",
+            "metadata": null,
+            "cves": [
+              "CVE-2025-69873"
+            ],
+            "access": "public",
+            "severity": "moderate",
+            "module_name": "ajv",
+            "vulnerable_versions": "<8.18.0",
+            "github_advisory_id": "GHSA-2g4f-4pwh-qvx6",
+            "recommendation": "Upgrade to version 8.18.0 or later",
+            "patched_versions": ">=8.18.0",
+            "updated": "2026-02-17T18:13:07.000Z",
+            "cvss": {
+              "score": 0,
+              "vectorString": null
+            },
+            "cwe": [
+              "CWE-400"
+            ],
+            "url": "https://github.com/advisories/GHSA-2g4f-4pwh-qvx6"
+          }
+        },
+        "muted": [],
+        "metadata": {
+          "vulnerabilities": {
+            "info": 0,
+            "low": 0,
+            "moderate": 3,
+            "high": 0,
+            "critical": 0
+          },
+          "dependencies": 721,
+          "devDependencies": 0,
+          "optionalDependencies": 0,
+          "totalDependencies": 721
+        }
+      },
+      "stdout": "{\n  \"actions\": [\n    {\n      \"action\": \"review\",\n      \"module\": \"esbuild\",\n      \"resolves\": [\n        {\n          \"id\": 1102341,\n          \"path\": \"packages__core__gateway>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild\",\n          \"dev\": false,\n          \"optional\": false,\n          \"bundled\": false\n        }\n      ]\n    },\n    {\n      \"action\": \"review\",\n      \"module\": \"undici\",\n      \"resolves\": [\n        {\n          \"id\": 1112496,\n          \"path\": \"packages__channels__discord>discord.js>undici\",\n          \"dev\": false,\n          \"optional\": false,\n          \"bundled\": false\n        }\n      ]\n    },\n    {\n      \"action\": \"review\",\n      \"module\": \"ajv\",\n      \"resolves\": [\n        {\n          \"id\": 1113214,\n          \"path\": \".>eslint>ajv\",\n          \"dev\": false,\n          \"optional\": false,\n          \"bundled\": false\n        }\n      ]\n    }\n  ],\n  \"advisories\": {\n    \"1102341\": {\n      \"findings\": [\n        {\n          \"version\": \"0.18.20\",\n          \"paths\": [\n            \"packages__core__gateway>drizzle-kit>@esbuild-kit/esm-loader>@esbuild-kit/core-utils>esbuild\"\n          ]\n        }\n      ],\n      \"found_by\": null,\n      \"deleted\": null,\n      \"references\": \"- https://github.com/evanw/esbuild/security/advisories/GHSA-67mh-4wv8-2f99\\n- https://github.com/evanw/esbuild/commit/de85afd65edec9ebc44a11e245fd9e9a2e99760d\\n- https://github.com/advisories/GHSA-67mh-4wv8-2f99\",\n      \"created\": \"2025-02-10T17:48:07.000Z\",\n      \"id\": 1102341,\n      \"npm_advisory_id\": null,\n      \"overview\": \"### Summary\\n\\nesbuild allows any websites to send any request to the development server and read the response due to default CORS settings.\\n\\n### Details\\n\\nesbuild sets `Access-Control-Allow-Origin: *` header to all requests, including the SSE connection, which allows any websites to send any request to the development server and read the response.\\n\\nhttps://github.com/evanw/esbuild/blob/df815ac27b84f8b34374c9182a93c94718f8a630/pkg/api/serve_other.go#L121\\nhttps://github.com/evanw/esbuild/blob/df815ac27b84f8b34374c9182a93c94718f8a630/pkg/api/serve_other.go#L363\\n\\n**Attack scenario**:\\n\\n1. The attacker serves a malicious web page (`http://malicious.example.com`).\\n1. The user accesses the malicious web page.\\n1. The attacker sends a `fetch('http://127.0.0.1:8000/main.js')` request by JS in that malicious web page. This request is normally blocked by same-origin policy, but that's not the case for the reasons above.\\n1. The attacker gets the content of `http://127.0.0.1:8000/main.js`.\\n\\nIn this scenario, I assumed that the attacker knows the URL of the bundle output file name. But the attacker can also get that information by\\n\\n- Fetching `/index.html`: normally you have a script tag here\\n- Fetching `/assets`: it's common to have a `assets` directory when you have JS files and CSS files in a different directory and the directory listing feature tells the attacker the list of files\\n- Connecting `/esbuild` SSE endpoint: the SSE endpoint sends the URL path of the changed files when the file is changed (`new EventSource('/esbuild').addEventListener('change', e => console.log(e.type, e.data))`)\\n- Fetching URLs in the known file: once the attacker knows one file, the attacker can know the URLs imported from that file\\n\\nThe scenario above fetches the compiled content, but if the victim has the source map option enabled, the attacker can also get the non-compiled content by fetching the source map file.\\n\\n### PoC\\n\\n1. Download [reproduction.zip](https://github.com/user-attachments/files/18561484/reproduction.zip)\\n2. Extract it and move to that directory\\n1. Run `npm i`\\n1. Run `npm run watch`\\n1. Run `fetch('http://127.0.0.1:8000/app.js').then(r => r.text()).then(content => console.log(content))` in a different website's dev tools.\\n\\n![image](https://github.com/user-attachments/assets/08fc2e4d-e1ec-44ca-b0ea-78a73c3c40e9)\\n\\n### Impact\\n\\nUsers using the serve feature may get the source code stolen by malicious websites.\",\n      \"reported_by\": null,\n      \"title\": \"esbuild enables any website to send any requests to the development server and read the response\",\n      \"metadata\": null,\n      \"cves\": [],\n      \"access\": \"public\",\n      \"severity\": \"moderate\",\n      \"module_name\": \"esbuild\",\n      \"vulnerable_versions\": \"<=0.24.2\",\n      \"github_advisory_id\": \"GHSA-67mh-4wv8-2f99\",\n      \"recommendation\": \"Upgrade to version 0.25.0 or later\",\n      \"patched_versions\": \">=0.25.0\",\n      \"updated\": \"2025-02-10T17:48:08.000Z\",\n      \"cvss\": {\n        \"score\": 5.3,\n        \"vectorString\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:N/A:N\"\n      },\n      \"cwe\": [\n        \"CWE-346\"\n      ],\n      \"url\": \"https://github.com/advisories/GHSA-67mh-4wv8-2f99\"\n    },\n    \"1112496\": {\n      \"findings\": [\n        {\n          \"version\": \"6.21.3\",\n          \"paths\": [\n            \"packages__channels__discord>discord.js>undici\"\n          ]\n        }\n      ],\n      \"found_by\": null,\n      \"deleted\": null,\n      \"references\": \"- https://github.com/nodejs/undici/security/advisories/GHSA-g9mf-h72j-4rw9\\n- https://github.com/nodejs/undici/commit/b04e3cbb569c1596f86c108e9b52c79d8475dcb3\\n- https://nvd.nist.gov/vuln/detail/CVE-2026-22036\\n- https://github.com/advisories/GHSA-g9mf-h72j-4rw9\",\n      \"created\": \"2026-01-14T21:06:08.000Z\",\n      \"id\": 1112496,\n      \"npm_advisory_id\": null,\n      \"overview\": \"### Impact\\n\\nThe `fetch()` API supports chained HTTP encoding algorithms for response content according to RFC 9110 (e.g., Content-Encoding: gzip, br). This is also supported by the undici decompress interceptor.\\n\\nHowever, the number of links in the decompression chain is unbounded and the default maxHeaderSize allows a malicious server to insert thousands compression steps leading to high CPU usage and excessive memory allocation.\\n\\n### Patches\\n\\nUpgrade to 7.18.2 or 6.23.0.\\n\\n### Workarounds\\n\\nIt is possible to apply an undici interceptor and filter long `Content-Encoding` sequences manually.\\n\\n### References\\n\\n* https://hackerone.com/reports/3456148\\n* https://github.com/advisories/GHSA-gm62-xv2j-4w53\\n* https://curl.se/docs/CVE-2022-32206.html\",\n      \"reported_by\": null,\n      \"title\": \"Undici has an unbounded decompression chain in HTTP responses on Node.js Fetch API via Content-Encoding leads to resource exhaustion\",\n      \"metadata\": null,\n      \"cves\": [\n        \"CVE-2026-22036\"\n      ],\n      \"access\": \"public\",\n      \"severity\": \"moderate\",\n      \"module_name\": \"undici\",\n      \"vulnerable_versions\": \"<6.23.0\",\n      \"github_advisory_id\": \"GHSA-g9mf-h72j-4rw9\",\n      \"recommendation\": \"Upgrade to version 6.23.0 or later\",\n      \"patched_versions\": \">=6.23.0\",\n      \"updated\": \"2026-01-22T20:17:08.000Z\",\n      \"cvss\": {\n        \"score\": 5.9,\n        \"vectorString\": \"CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H\"\n      },\n      \"cwe\": [\n        \"CWE-770\"\n      ],\n      \"url\": \"https://github.com/advisories/GHSA-g9mf-h72j-4rw9\"\n    },\n    \"1113214\": {\n      \"findings\": [\n        {\n          \"version\": \"6.12.6\",\n          \"paths\": [\n            \".>eslint>ajv\"\n          ]\n        }\n      ],\n      \"found_by\": null,\n      \"deleted\": null,\n      \"references\": \"- https://nvd.nist.gov/vuln/detail/CVE-2025-69873\\n- https://github.com/EthanKim88/ethan-cve-disclosures/blob/main/CVE-2025-69873-ajv-ReDoS.md\\n- https://github.com/ajv-validator/ajv/pull/2586\\n- https://github.com/ajv-validator/ajv/commit/720a23fa453ffae8340e92c9b0fe886c54cfe0d5\\n- https://github.com/ajv-validator/ajv/releases/tag/v8.18.0\\n- https://github.com/advisories/GHSA-2g4f-4pwh-qvx6\",\n      \"created\": \"2026-02-11T21:30:39.000Z\",\n      \"id\": 1113214,\n      \"npm_advisory_id\": null,\n      \"overview\": \"ajv (Another JSON Schema Validator) through version 8.17.1 is vulnerable to Regular Expression Denial of Service (ReDoS) when the `$data` option is enabled. The pattern keyword accepts runtime data via JSON Pointer syntax (`$data` reference), which is passed directly to the JavaScript `RegExp()` constructor without validation. An attacker can inject a malicious regex pattern (e.g., `\\\\\\\"^(a|a)*$\\\\\\\"`) combined with crafted input to cause catastrophic backtracking. A 31-character payload causes approximately 44 seconds of CPU blocking, with each additional character doubling execution time. This enables complete denial of service with a single HTTP request against any API using ajv with `$data`: true for dynamic schema validation.\",\n      \"reported_by\": null,\n      \"title\": \"ajv has ReDoS when using `$data` option\",\n      \"metadata\": null,\n      \"cves\": [\n        \"CVE-2025-69873\"\n      ],\n      \"access\": \"public\",\n      \"severity\": \"moderate\",\n      \"module_name\": \"ajv\",\n      \"vulnerable_versions\": \"<8.18.0\",\n      \"github_advisory_id\": \"GHSA-2g4f-4pwh-qvx6\",\n      \"recommendation\": \"Upgrade to version 8.18.0 or later\",\n      \"patched_versions\": \">=8.18.0\",\n      \"updated\": \"2026-02-17T18:13:07.000Z\",\n      \"cvss\": {\n        \"score\": 0,\n        \"vectorString\": null\n      },\n      \"cwe\": [\n        \"CWE-400\"\n      ],\n      \"url\": \"https://github.com/advisories/GHSA-2g4f-4pwh-qvx6\"\n    }\n  },\n  \"muted\": [],\n  \"metadata\": {\n    \"vulnerabilities\": {\n      \"info\": 0,\n      \"low\": 0,\n      \"moderate\": 3,\n      \"high\": 0,\n      \"critical\": 0\n    },\n    \"dependencies\": 721,\n    \"devDependencies\": 0,\n    \"optionalDependencies\": 0,\n    \"totalDependencies\": 721\n  }\n}\n",
+      "stderr": ""
+    }
+  ],
+  "pass": true
+}

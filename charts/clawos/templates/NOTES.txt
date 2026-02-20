@@ -1,0 +1,14 @@
+ClawOS release "{{ .Release.Name }}" is installed.
+
+Gateway service:
+  kubectl get svc {{ include "clawos.fullname" . }}-gateway -n {{ .Release.Namespace }}
+
+Web service:
+  kubectl get svc {{ include "clawos.fullname" . }}-web -n {{ .Release.Namespace }}
+
+Quick local access:
+  kubectl port-forward svc/{{ include "clawos.fullname" . }}-gateway 18789:{{ .Values.service.gateway.port }} -n {{ .Release.Namespace }}
+  kubectl port-forward svc/{{ include "clawos.fullname" . }}-web 3000:{{ .Values.service.web.port }} -n {{ .Release.Namespace }}
+
+Health check:
+  curl http://127.0.0.1:18789/api/v1/health

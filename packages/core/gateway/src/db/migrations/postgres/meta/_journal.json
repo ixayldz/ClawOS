@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1771521552428,
+      "tag": "0000_fair_sauron",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1771523193117,
+      "tag": "0001_thick_skaar",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1771549000000,
+      "tag": "0002_workspace_foundation",
+      "breakpoints": true
+    }
+  ]
+}

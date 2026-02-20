@@ -1,0 +1,98 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - clawos-postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  gateway:
+    build:
+      context: ..
+      dockerfile: packages/core/gateway/Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 18789
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      PUBLIC_URL: ${PUBLIC_URL}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
+      WS_ALLOWED_ORIGINS: ${WS_ALLOWED_ORIGINS}
+      JWT_SECRET: ${JWT_SECRET}
+      CSRF_SECRET: ${CSRF_SECRET}
+      KYC_WEBHOOK_SECRET: ${KYC_WEBHOOK_SECRET}
+      BLUEBUBBLES_WEBHOOK_SECRET: ${BLUEBUBBLES_WEBHOOK_SECRET}
+      WHATSAPP_WEBHOOK_SECRET: ${WHATSAPP_WEBHOOK_SECRET}
+      SLACK_WEBHOOK_SECRET: ${SLACK_WEBHOOK_SECRET}
+      TELEGRAM_WEBHOOK_SECRET: ${TELEGRAM_WEBHOOK_SECRET}
+      AGENT_WEBHOOK_SECRET: ${AGENT_WEBHOOK_SECRET}
+      METRICS_INTERNAL_TOKEN: ${METRICS_INTERNAL_TOKEN}
+      RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-60}
+      DB_DIALECT: postgresql
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      ENFORCE_NON_ROOT: "true"
+      VAULT_STORE_MODE: ${VAULT_STORE_MODE:-file}
+      VAULT_MASTER_KEY: ${VAULT_MASTER_KEY}
+      VAULT_DATA_FILE: /app/data/vault.enc.json
+      MEMORY_DATA_DIR: /app/data/memory
+    ports:
+      - "18789:18789"
+    volumes:
+      - clawos-data:/app/data
+    tmpfs:
+      - /tmp
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:18789/api/v1/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build:
+      context: ..
+      dockerfile: packages/web/Dockerfile
+    depends_on:
+      gateway:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      GATEWAY_URL: http://gateway:18789
+      ADMIN_LOOPBACK_ONLY: "false"
+      ADMIN_PASSCODE: ${ADMIN_PASSCODE}
+      GATEWAY_JWT_SECRET: ${JWT_SECRET}
+      GATEWAY_ADMIN_JWT: ${GATEWAY_ADMIN_JWT}
+    ports:
+      - "3000:3000"
+    tmpfs:
+      - /tmp
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000 || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  clawos-data:
+  clawos-postgres:

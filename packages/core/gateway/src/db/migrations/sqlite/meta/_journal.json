@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1771521545932,
+      "tag": "0000_yummy_kitty_pryde",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1771523185359,
+      "tag": "0001_cheerful_bishop",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1771549000000,
+      "tag": "0002_workspace_foundation",
+      "breakpoints": true
+    }
+  ]
+}

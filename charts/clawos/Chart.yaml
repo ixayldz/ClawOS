@@ -1,0 +1,6 @@
+apiVersion: v2
+name: clawos
+description: ClawOS control plane Helm chart (gateway + web)
+type: application
+version: 0.1.0
+appVersion: "0.1.0"

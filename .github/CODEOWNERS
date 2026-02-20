@@ -1,0 +1,16 @@
+# Default ownership
+* @clawos/core-maintainers
+
+# Core runtime
+/packages/core/ @clawos/core-maintainers
+
+# Channels
+/packages/channels/ @clawos/channel-maintainers
+
+# Web
+/packages/web/ @clawos/web-maintainers
+
+# CI and deployment
+/.github/workflows/ @clawos/platform-maintainers
+/configs/ @clawos/platform-maintainers
+/charts/ @clawos/platform-maintainers

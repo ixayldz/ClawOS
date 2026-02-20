@@ -1,0 +1,179 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+concurrency: ${{ github.workflow }}-${{ github.ref }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  packages: write
+  id-token: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.14.0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Dependency audit gate
+        id: audit_gate
+        run: pnpm security:audit
+
+      - name: Upload security audit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-audit-release-${{ github.sha }}
+          path: reports/security-audit.*
+
+      - name: Build
+        run: pnpm build
+
+      - name: Install Cosign
+        uses: sigstore/cosign-installer@v4.0.0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3.11.1
+
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3.6.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push gateway image
+        id: build_gateway
+        uses: docker/build-push-action@v6.18.0
+        with:
+          context: .
+          file: packages/core/gateway/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}/gateway:sha-${{ github.sha }}
+            ghcr.io/${{ github.repository }}/gateway:latest
+
+      - name: Build and push web image
+        id: build_web
+        uses: docker/build-push-action@v6.18.0
+        with:
+          context: .
+          file: packages/web/Dockerfile
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository }}/web:sha-${{ github.sha }}
+            ghcr.io/${{ github.repository }}/web:latest
+
+      - name: Generate gateway SBOM (SPDX JSON)
+        uses: anchore/sbom-action@v0
+        with:
+          image: ghcr.io/${{ github.repository }}/gateway@${{ steps.build_gateway.outputs.digest }}
+          format: spdx-json
+          output-file: sbom-gateway.spdx.json
+          upload-artifact: false
+
+      - name: Generate web SBOM (SPDX JSON)
+        uses: anchore/sbom-action@v0
+        with:
+          image: ghcr.io/${{ github.repository }}/web@${{ steps.build_web.outputs.digest }}
+          format: spdx-json
+          output-file: sbom-web.spdx.json
+          upload-artifact: false
+
+      - name: Sign container images (keyless)
+        env:
+          GATEWAY_IMAGE: ghcr.io/${{ github.repository }}/gateway@${{ steps.build_gateway.outputs.digest }}
+          WEB_IMAGE: ghcr.io/${{ github.repository }}/web@${{ steps.build_web.outputs.digest }}
+        run: |
+          cosign sign --yes "${GATEWAY_IMAGE}"
+          cosign sign --yes "${WEB_IMAGE}"
+
+      - name: Verify container image signatures
+        id: verify_signatures
+        env:
+          GATEWAY_IMAGE: ghcr.io/${{ github.repository }}/gateway@${{ steps.build_gateway.outputs.digest }}
+          WEB_IMAGE: ghcr.io/${{ github.repository }}/web@${{ steps.build_web.outputs.digest }}
+          IDENTITY_REGEX: ^https://github.com/${{ github.repository }}/.github/workflows/release.yml@refs/heads/main$
+        run: |
+          cosign verify "${GATEWAY_IMAGE}" \
+            --certificate-identity-regexp "${IDENTITY_REGEX}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > /dev/null
+
+          cosign verify "${WEB_IMAGE}" \
+            --certificate-identity-regexp "${IDENTITY_REGEX}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > /dev/null
+
+      - name: Attach and sign SBOM attestations
+        env:
+          GATEWAY_IMAGE: ghcr.io/${{ github.repository }}/gateway@${{ steps.build_gateway.outputs.digest }}
+          WEB_IMAGE: ghcr.io/${{ github.repository }}/web@${{ steps.build_web.outputs.digest }}
+        run: |
+          cosign attest --yes --predicate sbom-gateway.spdx.json --type spdxjson "${GATEWAY_IMAGE}"
+          cosign attest --yes --predicate sbom-web.spdx.json --type spdxjson "${WEB_IMAGE}"
+
+      - name: Verify SBOM attestations
+        id: verify_attestations
+        env:
+          GATEWAY_IMAGE: ghcr.io/${{ github.repository }}/gateway@${{ steps.build_gateway.outputs.digest }}
+          WEB_IMAGE: ghcr.io/${{ github.repository }}/web@${{ steps.build_web.outputs.digest }}
+          IDENTITY_REGEX: ^https://github.com/${{ github.repository }}/.github/workflows/release.yml@refs/heads/main$
+        run: |
+          cosign verify-attestation "${GATEWAY_IMAGE}" \
+            --type spdxjson \
+            --certificate-identity-regexp "${IDENTITY_REGEX}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > /dev/null
+
+          cosign verify-attestation "${WEB_IMAGE}" \
+            --type spdxjson \
+            --certificate-identity-regexp "${IDENTITY_REGEX}" \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > /dev/null
+
+      - name: Upload SBOM artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-release-${{ github.sha }}
+          path: |
+            sbom-gateway.spdx.json
+            sbom-web.spdx.json
+
+      - name: Security gate summary
+        if: always()
+        run: |
+          echo "## Release Security Gate Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Dependency audit gate: ${{ steps.audit_gate.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Image signature verification: ${{ steps.verify_signatures.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- SBOM attestation verification: ${{ steps.verify_attestations.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- SBOM artifacts: sbom-gateway.spdx.json, sbom-web.spdx.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Version packages or publish
+        uses: changesets/action@v1
+        with:
+          version: pnpm version-packages
+          publish: pnpm release
+          commit: "chore: version packages"
+          title: "chore: version packages"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

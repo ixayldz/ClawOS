@@ -1,0 +1,73 @@
+{
+  "generatedAt": "2026-02-20T15:43:11.378Z",
+  "pass": true,
+  "structural": {
+    "total": 12,
+    "passed": 12,
+    "checks": [
+      {
+        "name": "exists charts/clawos/Chart.yaml",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/values.yaml",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/templates/_helpers.tpl",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/templates/deployment-gateway.yaml",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/templates/service-gateway.yaml",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/templates/deployment-web.yaml",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/templates/service-web.yaml",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/templates/hpa-gateway.yaml",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/templates/hpa-web.yaml",
+        "passed": true
+      },
+      {
+        "name": "exists charts/clawos/templates/ingress.yaml",
+        "passed": true
+      },
+      {
+        "name": "values.yaml contains replicaCount.gateway",
+        "passed": true
+      },
+      {
+        "name": "values.yaml contains database.host",
+        "passed": true
+      }
+    ]
+  },
+  "helm": {
+    "available": false
+  },
+  "warnings": [
+    "Helm CLI not found. Helm lint/template commands were skipped."
+  ],
+  "commands": [
+    {
+      "command": "helm version --short",
+      "durationMs": 27,
+      "exitCode": 1,
+      "stdout": "",
+      "stderr": "'helm' is not recognized as an internal or external command,\r\noperable program or batch file.\r\n"
+    }
+  ]
+}

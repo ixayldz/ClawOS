@@ -1,0 +1,61 @@
+services:
+  gateway:
+    build:
+      context: ..
+      dockerfile: packages/core/gateway/Dockerfile
+    environment:
+      NODE_ENV: development
+      PORT: 18789
+      LOG_LEVEL: info
+      PUBLIC_URL: http://localhost:18789
+      JWT_SECRET: dev-jwt-secret-please-change
+      CSRF_SECRET: dev-csrf-secret-please-change
+      KYC_WEBHOOK_SECRET: dev-kyc-webhook-secret
+      BLUEBUBBLES_WEBHOOK_SECRET: dev-bluebubbles-secret
+      WHATSAPP_WEBHOOK_SECRET: dev-whatsapp-secret
+      SLACK_WEBHOOK_SECRET: dev-slack-secret
+      TELEGRAM_WEBHOOK_SECRET: dev-telegram-secret
+      AGENT_WEBHOOK_SECRET: dev-agent-secret
+      METRICS_INTERNAL_TOKEN: dev-metrics-token
+      ALLOWED_ORIGINS: http://localhost:3000
+      RATE_LIMIT_PER_MINUTE: 30
+      DB_DIALECT: sqlite
+      SQLITE_FILE: /app/data/clawos.db
+      ENFORCE_NON_ROOT: "true"
+    ports:
+      - "18789:18789"
+    volumes:
+      - clawos-data:/app/data
+    restart: unless-stopped
+
+  web:
+    build:
+      context: ..
+      dockerfile: packages/web/Dockerfile
+    environment:
+      GATEWAY_URL: http://gateway:18789
+      ADMIN_LOOPBACK_ONLY: "true"
+      GATEWAY_JWT_SECRET: dev-jwt-secret-please-change
+      ADMIN_PASSCODE: clawos-admin
+    ports:
+      - "3000:3000"
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:17
+    profiles: ["postgres"]
+    environment:
+      POSTGRES_USER: clawos
+      POSTGRES_PASSWORD: clawos
+      POSTGRES_DB: clawos
+    ports:
+      - "5432:5432"
+    volumes:
+      - clawos-postgres:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  clawos-data:
+  clawos-postgres:
