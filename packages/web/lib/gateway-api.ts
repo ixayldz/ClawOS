@@ -79,9 +79,11 @@ interface GatewayRequestOptions {
 async function gatewayRequest(pathname: string, options: GatewayRequestOptions = {}): Promise<Response> {
   const token = await getGatewayTokenFromCookies();
   const gatewayUrl = getGatewayUrl();
-  const headers = new Headers({
-    "content-type": "application/json"
-  });
+  const headers = new Headers();
+
+  if (options.body !== undefined) {
+    headers.set("content-type", "application/json");
+  }
 
   if (token) {
     headers.set("authorization", `Bearer ${token}`);

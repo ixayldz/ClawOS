@@ -94,7 +94,11 @@ export default async function AgentsPage() {
         <h2>Create Agent</h2>
         <form action={createAgentAction} className="form-inline">
           <input name="name" placeholder="Agent name" required />
-          <input name="model" placeholder="Model ID" defaultValue="openai/gpt-4o-mini" required />
+          <select name="model" defaultValue="openai/gpt-5.2-2025-12-11" required>
+            <option value="openai/gpt-5.2-2025-12-11">OpenAI — gpt-5.2-2025-12-11</option>
+            <option value="anthropic/claude-opus-4-6">Anthropic — claude-opus-4-6</option>
+            <option value="google/gemini-3.1-pro-preview">Google — gemini-3.1-pro-preview</option>
+          </select>
           <select name="status" defaultValue="active">
             <option value="active">active</option>
             <option value="paused">paused</option>
@@ -131,7 +135,11 @@ export default async function AgentsPage() {
                       <form action={updateAgentAction} className="form-inline">
                         <input type="hidden" name="agentId" value={agent.id} />
                         <input name="name" defaultValue={agent.name} required />
-                        <input name="model" defaultValue={agent.model} required />
+                        <select name="model" defaultValue={agent.model} required>
+                          <option value="openai/gpt-5.2-2025-12-11">OpenAI — gpt-5.2-2025-12-11</option>
+                          <option value="anthropic/claude-opus-4-6">Anthropic — claude-opus-4-6</option>
+                          <option value="google/gemini-3.1-pro-preview">Google — gemini-3.1-pro-preview</option>
+                        </select>
                         <select name="status" defaultValue={agent.status}>
                           <option value="active">active</option>
                           <option value="paused">paused</option>
